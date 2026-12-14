@@ -1,17 +1,17 @@
 # 📄 CVAssembler — Framework modular para generar CVs en Markdown y PDF
 
-**CVAssembler** es una herramienta modular escrita en **Python** que permite **construir, unificar y exportar** CVs profesionales usando **secciones** en Markdown y **plantillas** dinámicas.
+**CVAssembler** es una herramienta modular escrita en **Python** que permite **construir, unificar y exportar** CVs profesionales a partir de **secciones** independientes escritas en Markdown.
 
-**Incluye** scripts CLI escritos con **`typer`**, plantillas personalizables, soporte para CI/CD y generación automática de PDF mediante **`pypandoc`** y **`xelatex`**.
+Incluye **herramientas CLI** para automatizar la generación del documento y su exportación a PDF, utilizando **`typer`**, **`pypandoc`** y **`xelatex`**.
 
 ---
 
 ## 🚀 Características principales
 
-* 🧩 **Secciones modulares** (`sections/`) → perfiles, educación, experiencia, habilidades, proyectos…
-* 🎨 **Plantillas personalizables** (`templates/default.md`)
+* 🧩 **Secciones modulares** (**`sections/`**) → perfiles, educación, experiencia, habilidades, proyectos…
 * 🛠️ **Core en Python** para unir secciones y exportar a PDF/HTML
-* 📦 **Scripts CLI** (`scripts/`) listos para automatizar generación y exportación
+* ⚙️ CLI instalable → comandos independientes para generar el CV y exportarlo a PDF.
+* 📄 Generación en Markdown y PDF → permite generar primero el documento Markdown y exportarlo posteriormente.
 * 🔄 **CI/CD integrado** (GitHub Actions)
 * 🧪 **Tests automáticos** con pytest + ruff
 
@@ -38,73 +38,75 @@ CVAssembler/
 
 ## 🧠 ¿Cómo funciona?
 
-### 1. Unir secciones en un único CV Markdown
+CVAssembler dispone de comandos CLI independientes (**`cv2me`**, **`pdf2me`**) que permiten generar el CV en **Markdown** y exportarlo posteriormente a **PDF**.
 
+### 1. Generar el CV en Markdown
+Este comando combina las secciones Markdown de sections/ y genena el CV en Markdown.
 ```bash
-python scripts/merge_sections.py
+cv2me
+# output/CV.md
 ```
-Esto genera:
-
-**output/CV.md**
+También permite personalizar las rutas:
+```bash
+cv2me --sections sections/ --md-output output/CV.md
+```
 
 ### 2. Exportar el CV a PDF
-
+Este comando utiliza el Markdown generado anteriormente y genera:
 ```bash
-python scripts/export_pdf.py --input output/CV.md --output output/
+pdf2me
+# output/CV.pdf
 ```
-Esto genera:
-
-**output/CV.pdf**
+También permite especificar los archivos de entrada y salida:
+```bash
+pdf2me --input output/CV.md --output output/
+```
 
 ### 3. Generar un CV completo (merge + export)
-
+Primero genera el Markdown y después realiza automáticamente la exportación a PDF:
 ```bash
-python scripts/generate_cv.py --pdf
-```
-Modo demo (usado en CI/CD):
-```bash
-python scripts/generate_cv.py --demo --pdf
+cv2me --pdf
+# output/CV.md
+# output/CV.pdf
 ```
 
 ---
 
-## 🎨 Plantilla personalizable
+## 🎨 Plantillas
 
-Se encuentra en:
-
-**templates/default.md**
-
-Incluye placeholders como:
+El repositorio incluye una plantilla Markdown de referencia:
+**`templates/default.md`**
+Contiene una estructura orientativa para organizar la información de un CV, con placeholders como:
 ```bash
 {{nombre_completo}}
 {{email}}
 {{experiencia}}
 {{habilidades_tecnicas}}
 ```
-
+Actualmente, esta plantilla no está integrada en el flujo automático de generación de CVs.
+La generación utiliza directamente las secciones Markdown almacenadas en sections/.
 ---
 
-## 🔧 Scripts incluidos
+## 🔧 Comandos disponibles
 
-| Script | Función |
+| Comando | Función |
 |:------:|:-------:|
-| merge_sections.py | Une todas las secciones en un solo Markdown |
-| export_pdf.py | Convierte un Markdown a PDF con Pandoc |
-| generate_cv.py | Pipeline completo (merge + PDF) |
-| demo (CI/CD) | Genera automáticamente demo_CV.pdf |
-
+| cv2me | Combina las secciones Markdown y genera el CV |
+| pdf2me | Exporta a PDF un documento Markdown existente |
+| cv2me --pdf | Genera el Markdown y lo exporta automáticamente a PDF |
+Estos comandos se registran durante la instalación del proyecto y pueden ejecutarse desde cualquier directorio.
 ---
 
 ## 🧪 Tests automáticos
 
 * CI ejecuta:
-  * Ruff (lint)
-  * Pytest (tests unitarios)
+  * **`Ruff`** (lint)
+  * **`Pytest`** (tests unitarios)
 
 * Se prueban:
   * Unión de secciones
   * Parser de secciones
-  * Exporter con mocking de pypandoc
+  * Exporter con mocking de **`pypandoc`**
 
 ---
 
@@ -119,12 +121,10 @@ Incluye placeholders como:
 ### CD — Build Demo CV
 
 * Cuando CI pasa correctamente:
-  * Genera un demo_CV.md
-  * Exporta demo_CV.pdf
-  * Lo sube como artifact en GitHub
+  * Genera un CV de demostración en Markdown y PDF
+  * Publica los archivos generados como artefactos descargables
 
-Esto garantiza que cualquiera que haga fork tiene un CV funcional desde el primer minuto.
-
+De esta forma, cada cambio puede comprobarse automáticamente y el proyecto mantiene una versión de demostración disponible.
 ---
 
 ## 📦 Ejemplo de datos
@@ -137,15 +137,43 @@ Los usuarios solo deben abrirlos y reemplazar los valores.
 
 ## 🧰 Requisitos
 
-* Python ≥ 3.12
-* pypandoc
-* typer
-* pandoc (se instala dentro del CI/CD)
-* xelatex (se instala dentro del CI/CD)
-
+* Python **3.12** o superior
+* Dependencias:
+    * typer
+    * pypandoc
+* Exportación a PDF:
+    * Pandoc
+    * XeLaTeX (distribución **LaTeX**)
+    * Fuentes **DejaVu Serif** y **DejaVu Sans**
+Las dependencias Python se instalan automáticamente al instalar el proyecto. Las herramientas externas necesarias para generar PDF deben instalarse por separado.
 >[Ver todo](requirements.txt)
 
 ---
+
+## 🛠️ Instalación
+
+Clona el repositorio:
+```
+git clone https://github.com/pvpeuve/CVAssembler.git
+cd CVAssembler
+```
+Crea y activa un entorno virtual:
+```
+python -m venv .venv
+```
+En Linux / macOS:
+```
+source .venv/bin/activate
+```
+En Windows:
+```
+.venv\Scripts\activate
+```
+Instala el proyecto:
+```
+pip install -e .
+```
+Una vez instalado, tendrás disponibles los comandos cv2me y pdf2me.
 
 ## 📄 Licencia
 
