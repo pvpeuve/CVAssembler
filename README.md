@@ -113,13 +113,11 @@ Estos comandos se registran durante la instalación del proyecto y pueden ejecut
 ## 🔄 CI/CD (GitHub Actions)
 
 ### CI — Lint + Tests
-
 * Ejecuta automáticamente:
   * Formato con Ruff
   * Test suite con pytest
 
 ### CD — Build Demo CV
-
 * Cuando CI pasa correctamente:
   * Genera un CV de demostración en Markdown y PDF
   * Publica los archivos generados como artefactos descargables
@@ -145,7 +143,7 @@ Los usuarios solo deben abrirlos y reemplazar los valores.
     * Pandoc
     * XeLaTeX (distribución **LaTeX**)
     * Fuentes **DejaVu Serif** y **DejaVu Sans**
-Las dependencias Python se instalan automáticamente al instalar el proyecto. Las herramientas externas necesarias para generar PDF deben instalarse por separado.
+Las dependencias de Python se instalan automáticamente al instalar el proyecto. Las herramientas externas necesarias para generar PDF deben instalarse por separado.
 >[Ver todo](requirements.txt)
 
 ---
@@ -175,10 +173,11 @@ pip install -e .
 ```
 Una vez instalado, tendrás disponibles los comandos cv2me y pdf2me.
 
+---
+
 ## 📄 Licencia
 
 Este proyecto está bajo licencia MIT.
-
 Puedes usarlo, modificarlo y adaptarlo libremente.
 
 ---
