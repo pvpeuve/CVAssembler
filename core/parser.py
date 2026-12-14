@@ -52,11 +52,11 @@ class DataParser:
 class PathParser:
     def __init__(self, active_path : str):
         self.origin = active_path
-        base_dir = Path(self.origin).resolve().parent.parent
+        self.base_dir = Path(self.origin).resolve().parent.parent
 
     def resolve_path_2p(self, path: str | Path) -> Path:
         path = Path(path)
         if path.is_absolute():
             return path
 
-        return base_dir / path
+        return self.base_dir / path
