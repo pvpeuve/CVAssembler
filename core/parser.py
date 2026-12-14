@@ -48,3 +48,15 @@ class DataParser:
         """Return dictionary loaded from a JSON file."""
         with file.open("r", encoding="utf-8") as f:
             return json.load(f)
+
+class PathParser:
+    def __init__(self, active_path : str):
+        self.origin = active_path
+        base_dir = Path(self.origin).resolve().parent.parent
+
+    def resolve_path_2p(self, path: str | Path) -> Path:
+        path = Path(path)
+        if path.is_absolute():
+            return path
+
+        return base_dir / path

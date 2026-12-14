@@ -5,19 +5,18 @@ builder.py
 Responsible for merging CV sections into a single Markdown file.
 This module provides the CVBuilder class with basic structure.
 
-The logic is implemented progressively as the framework evolves.
 """
-
 from pathlib import Path
+from core.parser import PathParser
 
 class build:
     """
     Builds a unified CV from modular markdown sections.
     """
-
     def __init__(self, sections_dir: str | Path = "sections", output_file: str | Path = "output/CV.md"):
-        self.sections_dir = Path(sections_dir)
-        self.output_file = Path(output_file)
+        self.pathparser = PathParser(__file__)
+        self.sections_dir = self.pathparser.resolve_path_2p(sections_dir)
+        self.output_file = self.pathparser.resolve_path_2p(output_file)
 
     def merge(self) -> str:
         parts = []

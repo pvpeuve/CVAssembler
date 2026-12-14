@@ -1,15 +1,16 @@
 import pypandoc
 from pathlib import Path
-
+from core.parser import PathParser
 
 class export:
     """
     Export Markdown files into PDF/HTML formats.
     """
 
-    def __init__(self, input_file: Path, output_dir: Path):
-        self.input_file = Path(input_file)
-        self.output_dir = Path(output_dir)
+    def __init__(self, input_file: str | Path = "output/CV.md", output_dir: str | Path = "output"):
+        self.pathparser = PathParser(__file__)
+        self.input_file = self.pathparser.resolve_path_2p(input_file)
+        self.output_dir = self.pathparser.resolve_path_2p(output_dir)
 
     def to_pdf(self) -> Path:
         """
