@@ -1,0 +1,22 @@
+[project]
+name = "cvassembler"
+version = "1.0.0"
+description = "A modular CV framework tool"
+requires-python = ">=3.12"
+dependencies = [
+    "typer",
+    "pypandoc",
+]
+
+[project.scripts]
+cv2me = "scripts.generate_cv:app"
+pdf2me = "scripts.export_pdf:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "scripts*"]
+exclude = ["tests*"]

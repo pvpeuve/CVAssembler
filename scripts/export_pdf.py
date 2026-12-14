@@ -4,11 +4,9 @@ export_pdf.py
 
 CLI tool that converts a unified markdown CV into PDF.
 """
-
 import typer
 from pathlib import Path
 from core.exporter import export
-
 
 app = typer.Typer()
 
@@ -19,14 +17,10 @@ def main(
 ):
     input_file = Path(input)
     output_dir = Path(output)
-
     exporter = export(input_file=input_file, output_dir=output_dir)
-
     typer.echo(f"[INFO] Exporting {input_file} to PDF...")
-
     pdf_path = exporter.to_pdf()
     typer.echo(f"[OK] PDF generated at: {pdf_path}")
-
 
 if __name__ == "__main__":
     app()
