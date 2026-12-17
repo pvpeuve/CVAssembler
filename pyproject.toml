@@ -1,20 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "cvassembler"
 version = "1.0.0"
 description = "A modular CV framework tool"
+readme = "README.md"
 requires-python = ">=3.12"
+
+authors = [
+    { name = "pvpeuve", email="userandroidsp@gmail.com" },
+]
+
+license = "MIT"
+license-files = ["LICENSE"]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+
 dependencies = [
     "typer",
     "pypandoc",
 ]
 
+[project.urls]
+Homepage = "https://github.com/pvpeuve/CVAssembler"
+Repository = "https://github.com/pvpeuve/CVAssembler"
+Issues = "https://github.com/pvpeuve/CVAssembler/issues"
+
 [project.scripts]
 cv2me = "scripts.generate_cv:app"
 pdf2me = "scripts.export_pdf:app"
-
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
