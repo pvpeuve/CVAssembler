@@ -1,22 +1,24 @@
-import pypandoc
 from pathlib import Path
-from core.parser import PathParser
+
+import pypandoc
+
 
 class export:
     """
     Export Markdown files into PDF/HTML formats.
     """
 
-    def __init__(self, input_file: str | Path = "output/CV.md", output_dir: str | Path = "output"):
-        self.pathparser = PathParser(__file__)
-        self.input_file = self.pathparser.resolve_path_2p(input_file)
-        self.output_dir = self.pathparser.resolve_path_2p(output_dir)
+    def __init__(
+        self, input_file: str | Path = "output/CV.md", output_dir: str | Path = "output"
+    ):
+        self.input_file = Path(input_file).resolve()
+        self.output_dir = Path(output_dir).resolve()
 
     def to_pdf(self) -> Path:
         """
         Converts the Markdown input file to a PDF file using pypandoc.
         """
-        if not self.input_file.exists():
+        if not self.input_file.is_file():
             raise FileNotFoundError(f"Markdown file not found: {self.input_file}")
 
         self.output_dir.mkdir(exist_ok=True, parents=True)
@@ -28,12 +30,17 @@ class export:
             str(self.input_file),
             "pdf",
             outputfile=str(output_pdf),
-            extra_args=["--pdf-engine=xelatex",
-			"-V", "geometry:margin=1.5cm",
-			"-V", "mainfont=DejaVu Serif",
-			"-V", "sansfont=DejaVu Sans",
-			"-V", "monofont=DejaVu Sans Mono"
-			]
+            extra_args=[
+                "--pdf-engine=xelatex",
+                "-V",
+                "geometry:margin=1.5cm",
+                "-V",
+                "mainfont=DejaVu Serif",
+                "-V",
+                "sansfont=DejaVu Sans",
+                "-V",
+                "monofont=DejaVu Sans Mono",
+            ],
         )
 
         return output_pdf
@@ -49,10 +56,6 @@ class export:
 
         output_html = self.output_dir / (self.input_file.stem + ".html")
 
-        pypandoc.convert_file(
-            str(self.input_file),
-            "html",
-            outputfile=str(output_html)
-        )
+        pypandoc.convert_file(str(self.input_file), "html", outputfile=str(output_html))
 
         return output_html

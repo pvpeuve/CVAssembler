@@ -24,3 +24,7 @@ output/*.md
 # System
 .DS_Store
 Thumbs.db
+
+# Build artifacts
+build/
+dist/

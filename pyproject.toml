@@ -20,3 +20,6 @@ build-backend = "setuptools.build_meta"
 where = ["."]
 include = ["core*", "scripts*"]
 exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+core = ["resources/**/*.md"]
