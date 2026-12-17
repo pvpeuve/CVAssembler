@@ -10,7 +10,8 @@ Not required for basic functionality.
 
 import json
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any
+
 
 class SectionParser:
     """
@@ -41,16 +42,18 @@ class SectionParser:
 
         return file.read_text(encoding="utf-8")
 
+
 class DataParser:
     """Utility to load user data from JSON files."""
 
-    def load_json(self, file: Path) -> Dict[str, Any]:
+    def load_json(self, file: Path) -> dict[str, Any]:
         """Return dictionary loaded from a JSON file."""
         with file.open("r", encoding="utf-8") as f:
             return json.load(f)
 
+
 class PathParser:
-    def __init__(self, active_path : str):
+    def __init__(self, active_path: str):
         self.origin = active_path
         self.base_dir = Path(self.origin).resolve().parent.parent
 
