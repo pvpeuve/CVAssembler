@@ -23,7 +23,6 @@ def main(
     md_output: str = typer.Option("output/CV.md", help="Merged markdown output file."),
     pdf_output_dir: str = typer.Option("output/", help="Directory for generated PDF."),
     pdf: bool = typer.Option(False, help="Enable PDF export."),
-    demo: bool = typer.Option(False, help="Generate a demo CV using placeholders."),
 ):
     sections_dir = Path(sections) if sections else None
     md_output_path = Path(md_output).resolve()
@@ -48,9 +47,6 @@ def main(
         else:
             typer.echo("[ERROR] PDF file was not generated.")
             raise typer.Exit(code=1)
-
-    if demo:
-        typer.echo("[INFO] Demo mode enabled. Generated demo CV for CI/CD.")
 
 
 if __name__ == "__main__":
