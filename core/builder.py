@@ -10,8 +10,6 @@ This module provides the CVBuilder class with basic structure.
 from importlib.resources import files
 from pathlib import Path
 
-from core.parser import PathParser
-
 
 class build:
     """
@@ -23,11 +21,10 @@ class build:
         sections_dir: str | Path | None = None,
         output_file: str | Path = "output/CV.md",
     ):
-        self.pathparser = PathParser(__file__)
         if sections_dir is None:
             self.sections_dir = files("core.resources").joinpath("sections")
         else:
-            self.sections_dir = self.pathparser.resolve_path_2p(sections_dir).resolve()
+            self.sections_dir = Path(sections_dir).resolve()
         self.output_file = Path(output_file).resolve()
 
     def merge(self) -> str:
