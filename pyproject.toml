@@ -29,6 +29,12 @@ dependencies = [
     "pypandoc",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
 [project.urls]
 Homepage = "https://github.com/pvpeuve/CVAssembler"
 Repository = "https://github.com/pvpeuve/CVAssembler"
