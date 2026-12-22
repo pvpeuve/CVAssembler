@@ -63,7 +63,7 @@ pdf2me --input output/CV.md --output output/
 
 ### Generate Markdown and PDF
 
-Use `cv2me` --pdf to generate the Markdown document and export it to PDF in the same operation.
+Use `cv2me --pdf` to generate the Markdown document and export it to PDF in the same operation.
 ```bash
 cv2me --pdf
 ```
@@ -79,16 +79,20 @@ pdf2me --help
 
 ## Editing CV Sections
 
-CVAssembler stores CV content in independent Markdown files inside `sections/`.
+CVAssembler includes default Markdown sections bundled inside the installed package under `core/resources/sections/`.
+When using a custom directory, the user can provide their own Markdown sections through the `--sections` option.
 When the user requests changes to their CV:
 
 1. Identify which section contains the requested information.
-2. Read the corresponding Markdown file before modifying it.
-3. Preserve the existing structure and Markdown formatting.
-4. Modify only the information requested by the user.
-5. Do not invent personal information, qualifications or work experience.
-6. If information is missing or ambiguous, ask the user before making assumptions.
-7. After editing, review the changes and regenerate the CV using `cv2me`.
+2. Locate the corresponding Markdown file in the user's working directory or custom sections directory.
+3. Read the corresponding file before modifying it.
+4. Preserve the existing structure and Markdown formatting.
+5. Modify only the information requested by the user.
+6. Do not invent personal information, qualifications or work experience.
+7. If information is missing or ambiguous, ask the user before making assumptions.
+8. After editing, review the changes and regenerate the CV using `cv2me`.
+
+Do not attempt to modify the package's bundled default resources directly when CVAssembler is installed from PyPI.
 
 Do not create a new section or modify unrelated files unless requested.
 
