@@ -1,4 +1,4 @@
-name: CI — CVBuilder (Ruff + Pytest)
+name: CI — CVAssembler (Ruff + Pytest)
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
     needs: lint
     strategy:
       matrix:
-        python-version: ['3.12']  
+        python-version: ['3.12']
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4

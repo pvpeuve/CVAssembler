@@ -1,17 +1,12 @@
-name: CD — Build Demo CV (Markdown + PDF)
+name: CD — CVAssembler (Markdown + PDF)
 
 on:
   workflow_run:
-    workflows: ["CI — CVBuilder (Ruff + Pytest)"]
+    workflows: ["CI — CVAssembler (Ruff + Pytest)"]
     types:
       - completed
 
   workflow_dispatch:
-    inputs:
-      force:
-        description: "Forzar generación manual del CV"
-        required: false
-        default: "yes"
 
 permissions:
   contents: read
@@ -19,35 +14,48 @@ permissions:
 jobs:
   build-cv:
     if: >
-      github.event.workflow_run.conclusion == 'success' ||
-      github.event_name == 'workflow_dispatch'
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        (
+          github.event.workflow_run.head_branch == 'main' ||
+          github.event.workflow_run.head_branch == 'develop'
+        )
+      )
     runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        python-version: ['3.12']  
 
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "${{ matrix.python-version }}"
 
-      - name: Add Python path
-        run: |
-          echo "PYTHONPATH=${{ github.workspace }}" >> $GITHUB_ENV
-
-      - name: Install Dependecies
+      - name: Install Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc texlive-xetex texlive-latex-recommended texlive-fonts-recommended 
-          pip install pypandoc typer
+          python -m pip install --upgrade pip
+          python -m pip install .
 
       - name: Run CV generation
         run: |
-          python3 scripts/generate_cv.py --demo --sections sections --md-output output/demo_CV.md --pdf --pdf-output-dir output
+          cv2me --md-output output/CV.md --pdf --pdf-output-dir output
 
       - name: Upload generated CV
         uses: actions/upload-artifact@v4
         with:
-          name: demo_CV
-          path: output/demo_CV.pdf
+          name: CV
+          path: |
+            output/CV.md
+            output/CV.pdf
