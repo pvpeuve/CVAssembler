@@ -25,7 +25,6 @@ class export:
 
         output_pdf = self.output_dir / (self.input_file.stem + ".pdf")
 
-        # Llamada real a Pandoc vía pypandoc
         pypandoc.convert_file(
             str(self.input_file),
             "pdf",
